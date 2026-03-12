@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yojana 360</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="lang-selector">
+        <select id="lang-select" onchange="app.setLanguage(this.value)">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+            <option value="bn">বাংলা (Bengali)</option>
+            <option value="te">తెలుగు (Telugu)</option>
+            <option value="mr">मराठी (Marathi)</option>
+            <option value="ta">தமிழ் (Tamil)</option>
+            <option value="ur">اردو (Urdu)</option>
+            <option value="gu">ગુજરાતી (Gujarati)</option>
+            <option value="kn">ಕನ್ನಡ (Kannada)</option>
+            <option value="or">ଓଡ଼ିଆ (Odia)</option>
+            <option value="ml">മലയാളം (Malayalam)</option>
+        </select>
+    </div>
+
+    <div id="app">
+        <!-- Screen 1: Login -->
+        <section id="login-screen" class="screen active">
+            <div class="container center-content">
+                <div class="card login-card">
+                    <img src="logo_icon.png" alt="Yojna 360 Logo" class="login-logo">
+                    <h1 data-i18n="title">Yojna 360</h1>
+                    <p class="subtitle" data-i18n="subtitle">Government Scheme Portal</p>
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="username" data-i18n="usernameLabel">User Name</label>
+                            <input type="text" id="username" required placeholder="Enter your full name"
+                                data-i18n-placeholder="usernamePlaceholder">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone" data-i18n="phoneLabel">Phone Number</label>
+                            <input type="tel" id="phone" required placeholder="Enter 10-digit number"
+                                pattern="[0-9]{10}" data-i18n-placeholder="phonePlaceholder">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block"
+                            data-i18n="continueBtn">Continue</button>
+                        <div class="divider" data-i18n="or">OR</div>
+                        <button type="button" class="btn btn-outline btn-block" id="google-login-btn">
+                            <svg class="google-icon" viewBox="0 0 24 24">
+                                <path fill="#4285F4"
+                                    d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.58c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                                <path fill="#34A853"
+                                    d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                                <path fill="#FBBC05"
+                                    d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
+                                <path fill="#EA4335"
+                                    d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+                                <path fill="none" d="M1 1h22v22H1z" />
+                            </svg>
+                            <span data-i18n="googleLogin">Login via Google/Gmail</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Screen 2: Dashboard -->
+        <section id="dashboard-screen" class="screen hidden">
+            <header class="app-header">
+                <div class="header-left">
+                </div>
+                <div class="header-center">
+                    <img src="logo_icon.png" alt="Yojana 360 Logo" class="header-logo">
+                    <span class="header-brand-name" data-i18n="title">Yojana 360</span>
+                </div>
+                <div class="header-right"></div>
+                <h2 data-i18n="selectCategory">Select a Category</h2>
+            </header>
+            <div class="container">
+                <div class="dashboard-grid">
+                    <button class="category-card" data-category="Scholarship">
+                        <div class="icon-wrapper"><span class="icon">🎓</span></div>
+                        <h3 data-i18n="scholarship">Scholarship</h3>
+                    </button>
+                    <button class="category-card" data-category="Farmer Schemes">
+                        <div class="icon-wrapper"><span class="icon">🌾</span></div>
+                        <h3 data-i18n="farmer">Farmer Schemes</h3>
+                    </button>
+                    <button class="category-card" data-category="Women Schemes">
+                        <div class="icon-wrapper"><span class="icon">👩</span></div>
+                        <h3 data-i18n="women">Women Schemes</h3>
+                    </button>
+                    <button class="category-card" data-category="Start-up Schemes">
+                        <div class="icon-wrapper"><span class="icon">🚀</span></div>
+                        <h3 data-i18n="startup">Start-up Schemes</h3>
+                    </button>
+                    <button class="category-card" data-category="Employment Schemes">
+                        <div class="icon-wrapper"><span class="icon">💼</span></div>
+                        <h3 data-i18n="employment">Employment Schemes</h3>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Screen 3: Profile Input -->
+        <section id="profile-screen" class="screen hidden">
+            <header class="app-header">
+                <div class="header-left">
+                    <button class="btn btn-back" onclick="app.nav.back()">←</button>
+                </div>
+                <div class="header-center">
+                    <img src="logo_icon.png" alt="Yojana 360 Logo" class="header-logo">
+                </div>
+                <div class="header-right"></div>
+                <h2 id="profile-category-title" data-i18n="profileTitle">Profile</h2>
+            </header>
+            <div class="container center-content" style="min-height: calc(100vh - 80px);">
+                <div class="card form-card">
+                    <h3 data-i18n="fillDetails">Fill Your Details</h3>
+                    <form id="profile-form">
+                        <div class="form-group">
+                            <label for="age" data-i18n="ageLabel">Age</label>
+                            <input type="number" id="age" required min="1" max="100">
+                        </div>
+                        <div class="form-group">
+                            <label for="state" data-i18n="stateLabel">State</label>
+                            <select id="state" required>
+                                <option value="" data-i18n="selectState">Select State</option>
+                                <option value="AP" data-i18n="stateAP">Andhra Pradesh</option>
+                                <option value="AR" data-i18n="stateAR">Arunachal Pradesh</option>
+                                <option value="AS" data-i18n="stateAS">Assam</option>
+                                <option value="BR" data-i18n="stateBR">Bihar</option>
+                                <option value="CT" data-i18n="stateCT">Chhattisgarh</option>
+                                <option value="GA" data-i18n="stateGA">Goa</option>
+                                <option value="GJ" data-i18n="stateGJ">Gujarat</option>
+                                <option value="HR" data-i18n="stateHR">Haryana</option>
+                                <option value="HP" data-i18n="stateHP">Himachal Pradesh</option>
+                                <option value="JH" data-i18n="stateJH">Jharkhand</option>
+                                <option value="KA" data-i18n="stateKA">Karnataka</option>
+                                <option value="KL" data-i18n="stateKL">Kerala</option>
+                                <option value="MP" data-i18n="stateMP">Madhya Pradesh</option>
+                                <option value="MH" data-i18n="stateMH">Maharashtra</option>
+                                <option value="MN" data-i18n="stateMN">Manipur</option>
+                                <option value="ML" data-i18n="stateML">Meghalaya</option>
+                                <option value="MZ" data-i18n="stateMZ">Mizoram</option>
+                                <option value="NL" data-i18n="stateNL">Nagaland</option>
+                                <option value="OR" data-i18n="stateOR">Odisha</option>
+                                <option value="PB" data-i18n="statePB">Punjab</option>
+                                <option value="RJ" data-i18n="stateRJ">Rajasthan</option>
+                                <option value="SK" data-i18n="stateSK">Sikkim</option>
+                                <option value="TN" data-i18n="stateTN">Tamil Nadu</option>
+                                <option value="TG" data-i18n="stateTG">Telangana</option>
+                                <option value="TR" data-i18n="stateTR">Tripura</option>
+                                <option value="UP" data-i18n="stateUP">Uttar Pradesh</option>
+                                <option value="UT" data-i18n="stateUT">Uttarakhand</option>
+                                <option value="WB" data-i18n="stateWB">West Bengal</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="gender" data-i18n="genderLabel">Gender</label>
+                            <select id="gender" required>
+                                <option value="" data-i18n="selectGender">Select Gender</option>
+                                <option value="Male" data-i18n="male">Male</option>
+                                <option value="Female" data-i18n="female">Female</option>
+                                <option value="Other" data-i18n="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="caste" data-i18n="casteLabel">Category (Caste)</label>
+                            <select id="caste" required>
+                                <option value="" data-i18n="selectCaste">Select Category</option>
+                                <option value="General" data-i18n="gen">General</option>
+                                <option value="OBC" data-i18n="obc">OBC</option>
+                                <option value="SC" data-i18n="sc">SC</option>
+                                <option value="ST" data-i18n="st">ST</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block" data-i18n="showSchemesBtn">Show
+                            Schemes</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Screen 4: Scheme Discovery -->
+        <section id="discovery-screen" class="screen hidden">
+            <header class="app-header">
+                <div class="header-left">
+                    <button class="btn btn-back" onclick="app.nav.back()">←</button>
+                </div>
+                <div class="header-center">
+                    <img src="logo_icon.png" alt="Yojana 360 Logo" class="header-logo">
+                </div>
+                <div class="header-right"></div>
+                <h2 data-i18n="availableSchemes">Available Schemes</h2>
+            </header>
+            <div class="container">
+                <div id="schemes-list" class="schemes-list">
+                    <!-- Schemes rendered here by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Screen 5: Detail Page -->
+        <section id="detail-screen" class="screen hidden">
+            <header class="app-header">
+                <div class="header-left">
+                    <button class="btn btn-back" onclick="app.nav.back()">←</button>
+                </div>
+                <div class="header-center">
+                    <img src="logo_icon.png" alt="Yojana 360 Logo" class="header-logo">
+                    <span class="header-brand-name" data-i18n="title">Yojana 360</span>
+                </div>
+                <div class="header-right"></div>
+                <h2 data-i18n="schemeDetails">Scheme Details</h2>
+            </header>
+            <div class="container">
+                <div class="card detail-card" id="scheme-details">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
